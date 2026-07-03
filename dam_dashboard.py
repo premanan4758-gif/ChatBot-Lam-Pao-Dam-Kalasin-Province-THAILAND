@@ -111,7 +111,7 @@ def render_header():
         <h1>                    Lam Pao Dam Question and Answer System</h1>
         <p>Lam Pao Dam Q&A: Answers are based on actual corpus research, documents, and publications, 
         with all sources cited for accuracy and traceability.</p>
-        <span class="badge">ขับเคลื่อนด้วย Claude · claude-sonnet-4-6</span>
+        <span class="badge"> Claude · claude-sonnet-4-6</span>
         <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" height="46"
              xmlns="http://www.w3.org/2000/svg">
             <path fill="#F5FBFF" d="M0,32 C240,64 480,0 720,20 C960,40 1200,64 1440,28 L1440,60 L0,60 Z"/>
@@ -171,29 +171,29 @@ def verify_api_key(api_key, model):
         client = anthropic.Anthropic(api_key=api_key)
         client.messages.create(model=model, max_tokens=1,
                                messages=[{"role": "user", "content": "ping"}])
-        return True, "API Key ใช้งานได้และมีเครดิตเพียงพอ"
+        return True, "API Key It's working and I have enough credit."
     except anthropic.AuthenticationError:
-        return False, "API Key ไม่ถูกต้องหรือถูกยกเลิก — โปรดตรวจสอบ key อีกครั้ง"
+        return False, "API Key Invalid or cancelled. Please check the key again."
     except anthropic.PermissionError:
-        return False, "API Key นี้ไม่มีสิทธิ์เข้าถึงโมเดลที่เลือก"
+        return False, "API Key This does not have access to the selected model."
     except anthropic.BadRequestError as e:
         msg = str(e).lower()
         if any(w in msg for w in ("credit", "balance", "billing")):
-            return False, ("เครดิตในบัญชีไม่พอ (credit balance too low) — "
-                           "โปรดไปเติมเครดิตที่ console.anthropic.com > Billing ก่อนใช้งาน")
-        return False, f"คำขอไม่ถูกต้อง: {e}"
+            return False, ("Insufficient credit in the account. (credit balance too low) — "
+                           "Please go to top up your credits at console.anthropic.com > Billing ก่อนใช้งาน")
+        return False, f"The request is invalid.: {e}"
     except anthropic.RateLimitError:
-        return False, "ถูกจำกัดอัตราการเรียก (rate limit) ชั่วคราว โปรดลองใหม่อีกครั้ง"
+        return False, "Your call rate has been temporarily restricted. Please try again later."
     except Exception as e:
-        return False, f"ตรวจสอบ key ไม่สำเร็จ: {e}"
+        return False, f"Key verification failed.: {e}"
 
 
-@st.cache_resource(show_spinner="กำลังโหลดโมเดล embedding ...")
+@st.cache_resource(show_spinner="Loading model. embedding ...")
 def load_embedding_model():
     return SentenceTransformer(EMBED_MODEL, device="cpu")
 
 
-@st.cache_resource(show_spinner="กำลังโหลดดัชนี RAG ...")
+@st.cache_resource(show_spinner="Loading the RAG index. ...")
 def load_resources():
     df_chunks = pd.read_csv("processed_chunks.csv", encoding="utf-8")
     corpus = df_chunks["content"].astype(str).tolist()
@@ -375,17 +375,17 @@ embedding_model = load_embedding_model()
 # SIDEBAR
 # ==================================================================
 with st.sidebar:
-    st.header("🔑 เชื่อมต่อ API Key")
+    st.header("🔑 Connect API Key")
     api_key = st.text_input("Anthropic API Key ของคุณ", type="password",
-                            help="key อยู่แค่ใน session ไม่ถูกบันทึกลงเซิร์ฟเวอร์")
+                            help="key It only stays within the session and is not saved to the server.")
     model = st.text_input("Model", value=MODEL_NAME_DEFAULT)
 
     if st.button("ตรวจสอบ & เชื่อมต่อ", type="primary", use_container_width=True):
         if not api_key.strip():
             st.session_state.key_ok = False
-            st.session_state.verify_msg = "กรุณากรอก API Key ก่อน"
+            st.session_state.verify_msg = "Please enter your API Key first."
         else:
-            with st.spinner("กำลังตรวจสอบ key และเครดิต ..."):
+            with st.spinner("Checking key and credits. ..."):
                 ok, msg = verify_api_key(api_key.strip(), model.strip())
             st.session_state.key_ok = ok
             st.session_state.verify_msg = msg
@@ -427,9 +427,9 @@ if st.session_state.get("rebuilt"):
 
 if not st.session_state.key_ok:
     st.warning(
-        "🔒 กรุณากรอก **Anthropic API Key** ของคุณในแถบด้านซ้าย แล้วกด **ตรวจสอบ & เชื่อมต่อ** ก่อนใช้งาน\n\n"
-        "- ยังไม่มี key? สร้างได้ที่ console.anthropic.com > API Keys\n"
-        "- key ใช้ได้แต่เครดิตหมด? ไปเติมที่ console.anthropic.com > Billing แล้วตรวจสอบใหม่"
+        "🔒 Please enter your **Anthropic API Key** in the left-hand sidebar and click **Check & Connect** before use.\n\n"
+        "- Don't have a key yet? You can create one here. console.anthropic.com > API Keys\n"
+        "- key Works but out of credit? Top up at... console.anthropic.com > Billing Then check again."
     )
 else:
     client = anthropic.Anthropic(api_key=st.session_state.verified_key)
@@ -453,7 +453,7 @@ else:
 
     if run:
         if not question.strip():
-            st.warning("กรุณาพิมพ์คำถาม")
+            st.warning("Please type your question.")
         else:
             try:
                 corpus, index, bm25 = get_active_resources(embedding_model)
@@ -519,8 +519,8 @@ else:
                     st.write(s["text"])
                     st.divider()
 
-            st.info("💡 คำตอบอ้างอิงจากคอร์ปัสข้างต้น หากเป็นโหมด Hybrid 70:30 "
-                    "โปรดตรวจสอบส่วนวิเคราะห์ 30% ก่อนนำไปใช้อ้างอิงในงานวิจัย")
+            st.info("💡 The answer is based on the corpus above, if it's in mode. Hybrid 70:30 "
+                    "Please review the 30% analysis section before using it as a reference in your research.")
 
 # ==================================================================
 # ส่วนอัปเดตข้อมูล (นักพัฒนา)
