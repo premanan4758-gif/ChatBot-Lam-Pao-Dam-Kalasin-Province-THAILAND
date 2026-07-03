@@ -5,7 +5,10 @@ transformers
 torch
 torchvision
 faiss-cpu
+rank_bm25
+requests
+beautifulsoup4
+pypdf
 pandas
 openpyxl
 numpy
-rank_bm25
