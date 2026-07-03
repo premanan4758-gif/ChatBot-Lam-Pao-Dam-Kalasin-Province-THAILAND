@@ -8,3 +8,4 @@ faiss-cpu
 pandas
 openpyxl
 numpy
+rank_bm25
