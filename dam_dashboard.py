@@ -108,9 +108,9 @@ def render_header():
     st.markdown("""
     <div class="hero">
         <span class="accent"></span>
-        <h1> ระบบตอบคำถามเขื่อนลำปาว</h1>
-        <p>Lam Pao Dam Q&amp คำตอบอ้างอิงจากคอร์ปัสจริงจากเอกสารและงานวิจัย พร้อมแสดงแหล่งอ้างอิงทุกครั้ง
-        เพื่อความถูกต้องและตรวจสอบย้อนกลับได้</p>
+        <h1>                    Lam Pao Dam Question and Answer System</h1>
+        <p>Lam Pao Dam Q&A: Answers are based on actual corpus research, documents, and publications, 
+        with all sources cited for accuracy and traceability.</p>
         <span class="badge">ขับเคลื่อนด้วย Claude · claude-sonnet-4-6</span>
         <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" height="46"
              xmlns="http://www.w3.org/2000/svg">
