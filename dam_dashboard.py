@@ -108,8 +108,8 @@ def render_header():
     st.markdown("""
     <div class="hero">
         <span class="accent"></span>
-        <h1>💧 ระบบตอบคำถามเขื่อนลำปาว</h1>
-        <p>Lam Pao Dam Q&amp;A — คำตอบอ้างอิงจากคอร์ปัสจริง (RAG) พร้อมแสดงแหล่งอ้างอิงทุกครั้ง
+        <h1> ระบบตอบคำถามเขื่อนลำปาว</h1>
+        <p>Lam Pao Dam Q&amp คำตอบอ้างอิงจากคอร์ปัสจริงจากเอกสารและงานวิจัย พร้อมแสดงแหล่งอ้างอิงทุกครั้ง
         เพื่อความถูกต้องและตรวจสอบย้อนกลับได้</p>
         <span class="badge">ขับเคลื่อนด้วย Claude · claude-sonnet-4-6</span>
         <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" height="46"
