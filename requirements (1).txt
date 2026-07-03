@@ -1,0 +1,10 @@
+streamlit
+anthropic
+sentence-transformers
+transformers
+torch
+torchvision
+faiss-cpu
+pandas
+openpyxl
+numpy
