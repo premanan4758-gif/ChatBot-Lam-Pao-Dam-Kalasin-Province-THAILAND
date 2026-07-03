@@ -235,7 +235,7 @@ def inject_css():
     }
     .hero h1{ font-size:2.15rem; font-weight:700; color:var(--blue-900) !important; margin:0 0 6px 0; line-height:1.2; }
     .hero p{ font-size:1.02rem; color:var(--blue-700) !important; margin:0 auto; max-width:780px; }
-    .hero .accent{ display:inline-block; height:5px; width:74px; border-radius:4px; background:var(--yellow); margin-bottom:14px; }
+    .hero .accent{ display:block; height:5px; width:74px; border-radius:4px; background:var(--yellow); margin:0 auto 14px auto; }
     .hero .wave{ position:absolute; left:0; right:0; bottom:-2px; width:100%; display:block; }
     .hero .badge{ display:inline-block; background:var(--yellow-soft); color:#8A6D00 !important;
         border:1px solid #F0DFA0; padding:3px 12px; border-radius:999px; font-size:.82rem; font-weight:600; margin-top:12px; }
