@@ -100,6 +100,22 @@ def inject_css():
     h1,h2,h3{ color:var(--blue-900); }
     .stExpander{ border:1px solid #E1EFF9 !important; border-radius:12px !important; }
     textarea{ border-radius:10px !important; }
+   /* ช่องกรอกข้อความ / API Key */
+    [data-testid="stSidebar"] input{
+        background:#FFFDF2 !important;          /* พื้นเหลืองอ่อน */
+        border:1.5px solid #7FB6DE !important;   /* ขอบฟ้า */
+        border-radius:10px !important;
+        color:var(--ink) !important;
+    }
+    [data-testid="stSidebar"] input:focus{
+        border-color:var(--blue-500) !important;
+        box-shadow:0 0 0 3px rgba(44,123,182,.18) !important;
+    }
+    /* กล่องครอบ input (password มีปุ่มตา) */
+    [data-testid="stSidebar"] [data-baseweb="input"]{
+        background:#FFFDF2 !important;
+        border-radius:10px !important;
+    }
     </style>
     """, unsafe_allow_html=True)
 
