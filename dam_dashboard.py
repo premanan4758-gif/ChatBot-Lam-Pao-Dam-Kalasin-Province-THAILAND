@@ -228,13 +228,13 @@ def inject_css():
     .stApp h1, .stApp h2, .stApp h3{ color:#FFFFFF !important; }
 
     .hero{
-        position:relative; border-radius:18px; overflow:hidden;
-        background:linear-gradient(135deg,#EAF6FF 0%,#D3EDFB 55%,#BEE3F7 100%);
+        position:relative; border-radius:18px; overflow:hidden; text-align:center;
+        background:#FFFFFF;
         padding:26px 30px 46px 30px; margin-bottom:8px;
         box-shadow:0 6px 22px rgba(0,0,0,.28); border:1px solid #CFE8F7;
     }
     .hero h1{ font-size:2.15rem; font-weight:700; color:var(--blue-900) !important; margin:0 0 6px 0; line-height:1.2; }
-    .hero p{ font-size:1.02rem; color:var(--blue-700) !important; margin:0; max-width:780px; }
+    .hero p{ font-size:1.02rem; color:var(--blue-700) !important; margin:0 auto; max-width:780px; }
     .hero .accent{ display:inline-block; height:5px; width:74px; border-radius:4px; background:var(--yellow); margin-bottom:14px; }
     .hero .wave{ position:absolute; left:0; right:0; bottom:-2px; width:100%; display:block; }
     .hero .badge{ display:inline-block; background:var(--yellow-soft); color:#8A6D00 !important;
@@ -273,8 +273,8 @@ def render_header(L):
         <p>{L['hero_sub']}</p>
         <span class="badge">{L['hero_badge']}</span>
         <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" height="46" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#F5FBFF" d="M0,32 C240,64 480,0 720,20 C960,40 1200,64 1440,28 L1440,60 L0,60 Z"/>
-            <path fill="#2C7BB6" opacity="0.10" d="M0,40 C240,10 480,60 720,42 C960,24 1200,8 1440,44 L1440,60 L0,60 Z"/>
+            <path fill="#EAF6FF" d="M0,32 C240,64 480,0 720,20 C960,40 1200,64 1440,28 L1440,60 L0,60 Z"/>
+            <path fill="#2C7BB6" opacity="0.12" d="M0,40 C240,10 480,60 720,42 C960,24 1200,8 1440,44 L1440,60 L0,60 Z"/>
         </svg>
     </div>
     """, unsafe_allow_html=True)
