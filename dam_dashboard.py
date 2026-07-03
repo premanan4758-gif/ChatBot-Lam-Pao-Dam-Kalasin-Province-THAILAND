@@ -250,6 +250,15 @@ def inject_css():
 
     [data-testid="stSidebar"]{ background:linear-gradient(180deg,#0E2740 0%,#123351 100%); border-right:1px solid #24486B; }
     [data-testid="stSidebar"] *{ color:#EAF2FA !important; }
+    /* บังคับตัวอักษร sidebar ให้สว่าง (พื้น sidebar เข้ม) เหนือกฎพื้นขาว */
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] span, [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] .stMarkdown, [data-testid="stSidebar"] [data-testid="stCaptionContainer"]{
+        color:#EAF2FA !important;
+    }
+    /* ยกเว้นตัวอักษรในช่องกรอก (พื้นครีม) ให้เป็นสีเข้ม */
+    [data-testid="stSidebar"] input{ color:#1B2A3A !important; }
 
     /* ช่องกรอกข้อความ / API Key */
     [data-testid="stSidebar"] input{
