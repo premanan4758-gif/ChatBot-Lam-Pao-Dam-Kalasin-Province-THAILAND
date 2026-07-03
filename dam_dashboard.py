@@ -246,7 +246,9 @@ def inject_css():
     .stButton > button[kind="primary"]:hover{ background:var(--blue-700); }
 
     [data-testid="stMetric"]{ background:#12324F; border:1px solid #244B6E; border-radius:14px; padding:14px 16px; }
+    [data-testid="stMetric"] *{ color:#EAF2FA !important; }
     [data-testid="stMetricValue"]{ color:#BFE3FF !important; font-weight:700; }
+    [data-testid="stMetricLabel"]{ color:#BFD6EC !important; }
 
     [data-testid="stSidebar"]{ background:linear-gradient(180deg,#0E2740 0%,#123351 100%); border-right:1px solid #24486B; }
     [data-testid="stSidebar"] *{ color:#EAF2FA !important; }
