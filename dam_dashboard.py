@@ -220,12 +220,12 @@ def inject_css():
     html, body, [class*="css"], .stApp, textarea, input, button, select{
         font-family:'Sarabun','Segoe UI',sans-serif !important;
     }
-    .stApp{ background:#0F2A44; }
+    .stApp{ background:#FFFFFF; }
 
-    /* พื้นเข้ม: ตัวอักษรสว่างอ่านออก */
+    /* พื้นขาว: ตัวอักษรสีเข้มอ่านออก */
     .stApp, .stApp p, .stApp li, .stApp label,
-    .stApp .stMarkdown, [data-testid="stCaptionContainer"]{ color:#EAF2FA !important; }
-    .stApp h1, .stApp h2, .stApp h3{ color:#FFFFFF !important; }
+    .stApp .stMarkdown, [data-testid="stCaptionContainer"]{ color:#1B2A3A !important; }
+    .stApp h1, .stApp h2, .stApp h3{ color:#123A5A !important; }
 
     .hero{
         position:relative; border-radius:18px; overflow:hidden; text-align:center;
