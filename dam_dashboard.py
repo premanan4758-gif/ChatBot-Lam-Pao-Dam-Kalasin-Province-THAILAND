@@ -240,6 +240,29 @@ def ask_claude(client, model, system_prompt, user_message, temperature, max_toke
 # ------------------------------------------------------------------
 # ฟังก์ชันโหมดนักพัฒนา
 # ------------------------------------------------------------------
+def fetch_url_text(url, max_chars_per_doc=200000):
+    """ดึงเนื้อหาจาก URL (รองรับหน้าเว็บ HTML และไฟล์ PDF) คืนข้อความล้วน"""
+    import io
+    import requests
+    headers = {"User-Agent": "Mozilla/5.0 (LamPaoDashboard; research use)"}
+    r = requests.get(url.strip(), headers=headers, timeout=30)
+    r.raise_for_status()
+    ctype = r.headers.get("Content-Type", "").lower()
+    if "pdf" in ctype or url.lower().split("?")[0].endswith(".pdf"):
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(r.content))
+        text = "\n".join((p.extract_text() or "") for p in reader.pages)
+    else:
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(r.content, "html.parser")
+        for tag in soup(["script", "style", "noscript", "nav", "footer", "header", "form", "aside"]):
+            tag.decompose()
+        text = soup.get_text(separator="\n")
+    lines = [ln.strip() for ln in text.splitlines()]
+    text = "\n".join(ln for ln in lines if ln)
+    return text[:max_chars_per_doc]
+
+
 def chunk_text(text, max_chars=500):
     text = (text or "").strip()
     if not text:
@@ -516,7 +539,28 @@ if st.session_state.get("dev_ok"):
     up = st.file_uploader("อัปโหลดไฟล์ข้อความ (.txt) หรือไฟล์ chunk (.csv ที่มีคอลัมน์ content)",
                           type=["txt", "csv"], accept_multiple_files=True)
     pasted = st.text_area("หรือวางข้อความใหม่ที่นี่", height=140)
-    max_chars = st.slider("ความยาวสูงสุดต่อ chunk (อักขระ) สำหรับ .txt/ข้อความวาง", 200, 1200, 500, step=50)
+    max_chars = st.slider("ความยาวสูงสุดต่อ chunk (อักขระ) สำหรับ .txt/ข้อความวาง/เว็บ", 200, 1200, 500, step=50)
+
+    # ---- เพิ่มจากลิงก์ออนไลน์ (แบบ A) ----
+    st.markdown("**🌐 เพิ่มจากลิงก์ออนไลน์** (รองรับหน้าเว็บและ PDF — แนบ URL ต้นทางไว้หัวทุก chunk)")
+    st.caption("ใช้เฉพาะแหล่งที่เผยแพร่/อนุญาตได้ (เว็บราชการ กรมชลประทาน ข้อมูลเปิด) — หลีกเลี่ยงเนื้อหามีลิขสิทธิ์")
+    urls_raw = st.text_area("วาง URL (1 บรรทัด = 1 ลิงก์)", height=90, key="urls_raw")
+    if st.button("🌐 ดึงข้อมูลจากลิงก์"):
+        st.session_state["url_chunks"] = []
+        urls = [u.strip() for u in urls_raw.splitlines() if u.strip()]
+        for u in urls:
+            try:
+                txt = fetch_url_text(u)
+                cks = [f"[ที่มา/SOURCE: {u}]\n{c}" for c in chunk_text(txt, max_chars)]
+                st.session_state["url_chunks"] += cks
+                st.success(f"ดึงสำเร็จ: {u} → {len(cks)} chunks")
+            except ModuleNotFoundError as e:
+                st.error(f"ขาดไลบรารี ({e}) — เพิ่ม requests, beautifulsoup4, pypdf ใน requirements.txt แล้ว reboot")
+            except Exception as e:
+                st.error(f"ดึงไม่สำเร็จ: {u}\n{e}")
+    url_chunks = st.session_state.get("url_chunks", [])
+    if url_chunks:
+        st.info(f"มี chunk จากลิงก์ที่ดึงไว้ {len(url_chunks)} อัน (จะถูกรวมตอนสร้าง index)")
 
     new_chunks = []
     if up:
@@ -534,6 +578,7 @@ if st.session_state.get("dev_ok"):
                 new_chunks += chunk_text(f.read().decode("utf-8", errors="ignore"), max_chars)
     if pasted.strip():
         new_chunks += chunk_text(pasted, max_chars)
+    new_chunks += url_chunks  # รวม chunk ที่ดึงจากลิงก์
     new_chunks = [c.strip() for c in new_chunks if c and c.strip()]
 
     if new_chunks:
